@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import PasswordField from "../components/PasswordField";
 
 const API = "http://localhost:5000/api";
@@ -13,6 +13,8 @@ export default function Register({
   const [role, setRole] = useState("Customer");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const shouldReduceMotion = useReducedMotion();
 
   async function submit(e) {
     e.preventDefault();
@@ -52,30 +54,90 @@ export default function Register({
     }
   }
 
+  const logoStyle = {
+    width: "58px",
+    height: "58px",
+    minWidth: "58px",
+    minHeight: "58px",
+    aspectRatio: "1 / 1",
+    borderRadius: "50%",
+    overflow: "hidden",
+    border: "1px solid rgba(255, 255, 255, 0.5)",
+    boxShadow:
+      "0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 2px rgba(255, 255, 255, 0.35)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+    padding: 0,
+    background: "transparent"
+  };
+
+  const logoImageStyle = {
+    width: "100%",
+    height: "100%",
+    display: "block",
+    objectFit: "cover",
+    objectPosition: "center",
+    borderRadius: "50%",
+    clipPath: "circle(50% at 50% 50%)",
+    transform: "scale(1.32)"
+  };
+
   return (
     <main className="page auth-page">
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
 
-      <div className="auth-shell signup-mode">
+      <motion.div
+        className="auth-shell signup-mode"
+        initial={
+          shouldReduceMotion
+            ? { opacity: 1 }
+            : {
+                opacity: 0,
+                y: 20
+              }
+        }
+        animate={{
+          opacity: 1,
+          y: 0
+        }}
+        transition={{
+          duration: 0.6,
+          ease: "easeOut"
+        }}
+      >
         <section className="auth-forms">
           <motion.form
             className="auth-form"
             onSubmit={submit}
-            initial={{
-              opacity: 0,
-              x: 20
-            }}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 1 }
+                : {
+                    opacity: 0,
+                    x: 20
+                  }
+            }
             animate={{
               opacity: 1,
               x: 0
             }}
             transition={{
-              duration: 0.4
+              duration: 0.5,
+              ease: "easeOut"
             }}
           >
-            <div className="brand-mark">
-              D
+            <div
+              className="brand-mark"
+              style={logoStyle}
+            >
+              <img
+                src="/deskhub-logo.png"
+                alt="DeskHub"
+                style={logoImageStyle}
+              />
             </div>
 
             <h1>Create account</h1>
@@ -84,9 +146,12 @@ export default function Register({
               Choose your role and join DeskHub.
             </p>
 
-            <label>Email</label>
+            <label htmlFor="register-email">
+              Email
+            </label>
 
             <input
+              id="register-email"
               type="email"
               placeholder="you@example.com"
               value={email}
@@ -94,21 +159,28 @@ export default function Register({
                 setEmail(e.target.value)
               }
               required
+              autoComplete="email"
             />
 
-            <label>Password</label>
+            <label htmlFor="register-password">
+              Password
+            </label>
 
             <PasswordField
+              id="register-password"
               value={password}
               onChange={(e) =>
                 setPassword(e.target.value)
               }
             />
 
-            <label>Select role</label>
+            <label htmlFor="customer-role">
+              Select role
+            </label>
 
             <div className="role-grid">
-              <button
+              <motion.button
+                id="customer-role"
                 type="button"
                 className={`role-card ${
                   role === "Customer"
@@ -118,6 +190,23 @@ export default function Register({
                 onClick={() =>
                   setRole("Customer")
                 }
+                whileHover={
+                  shouldReduceMotion
+                    ? {}
+                    : { scale: 1.01 }
+                }
+                whileTap={
+                  shouldReduceMotion
+                    ? {}
+                    : { scale: 0.98 }
+                }
+                transition={{
+                  duration: 0.15,
+                  ease: "easeOut"
+                }}
+                aria-pressed={
+                  role === "Customer"
+                }
               >
                 <strong>
                   Customer
@@ -126,9 +215,9 @@ export default function Register({
                 <span>
                   Create and view your tickets
                 </span>
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
                 type="button"
                 className={`role-card ${
                   role === "Agent"
@@ -138,6 +227,23 @@ export default function Register({
                 onClick={() =>
                   setRole("Agent")
                 }
+                whileHover={
+                  shouldReduceMotion
+                    ? {}
+                    : { scale: 1.01 }
+                }
+                whileTap={
+                  shouldReduceMotion
+                    ? {}
+                    : { scale: 0.98 }
+                }
+                transition={{
+                  duration: 0.15,
+                  ease: "easeOut"
+                }}
+                aria-pressed={
+                  role === "Agent"
+                }
               >
                 <strong>
                   Agent
@@ -146,12 +252,15 @@ export default function Register({
                 <span>
                   View and triage all tickets
                 </span>
-              </button>
+              </motion.button>
             </div>
 
             <div className="auth-error-slot">
               {error && (
-                <div className="error">
+                <div
+                  className="error"
+                  role="alert"
+                >
                   {error}
                 </div>
               )}
@@ -160,11 +269,19 @@ export default function Register({
             <motion.button
               type="submit"
               className="primary-button"
-              whileHover={{
-                scale: 1.01
-              }}
-              whileTap={{
-                scale: 0.98
+              whileHover={
+                shouldReduceMotion
+                  ? {}
+                  : { scale: 1.02 }
+              }
+              whileTap={
+                shouldReduceMotion
+                  ? {}
+                  : { scale: 0.97 }
+              }
+              transition={{
+                duration: 0.15,
+                ease: "easeOut"
               }}
               disabled={loading}
             >
@@ -191,8 +308,15 @@ export default function Register({
 
         <aside className="auth-panel">
           <div className="auth-panel-content">
-            <div className="panel-logo">
-              D
+            <div
+              className="panel-logo"
+              style={logoStyle}
+            >
+              <img
+                src="/deskhub-logo.png"
+                alt="DeskHub"
+                style={logoImageStyle}
+              />
             </div>
 
             <h2>
@@ -204,16 +328,30 @@ export default function Register({
               workspace.
             </p>
 
-            <button
+            <motion.button
               type="button"
               className="panel-button"
               onClick={onSwitchToLogin}
+              whileHover={
+                shouldReduceMotion
+                  ? {}
+                  : { scale: 1.02 }
+              }
+              whileTap={
+                shouldReduceMotion
+                  ? {}
+                  : { scale: 0.97 }
+              }
+              transition={{
+                duration: 0.15,
+                ease: "easeOut"
+              }}
             >
               Sign In
-            </button>
+            </motion.button>
           </div>
         </aside>
-      </div>
+      </motion.div>
     </main>
   );
 }

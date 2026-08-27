@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import TicketCard from "../components/TicketCard";
 import StatusWorkflow from "../components/StatusWorkflow";
 
@@ -8,6 +8,8 @@ const API = "http://localhost:5000/api";
 export default function AgentDashboard({ session, logout }) {
   const [tickets, setTickets] = useState([]);
   const [error, setError] = useState("");
+
+  const shouldReduceMotion = useReducedMotion();
 
   async function loadTickets() {
     try {
@@ -68,6 +70,7 @@ export default function AgentDashboard({ session, logout }) {
   return (
     <main className="page">
       <div className="ambient ambient-two" />
+      <div className="ambient ambient-one" />
 
       <header className="glass topbar">
         <div>
@@ -80,8 +83,9 @@ export default function AgentDashboard({ session, logout }) {
 
         <motion.button
           className="ghost-button"
-          whileHover={{ y: -1 }}
-          whileTap={{ scale: 0.97 }}
+          whileHover={shouldReduceMotion ? {} : { y: -1 }}
+          whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
+          transition={{ duration: 0.15, ease: "easeOut" }}
           onClick={logout}
         >
           Sign Out
@@ -90,9 +94,12 @@ export default function AgentDashboard({ session, logout }) {
 
       <motion.section
         className="dashboard-heading"
-        initial={{ opacity: 0, y: 16 }}
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
+        transition={{
+          duration: 0.5,
+          ease: "easeOut"
+        }}
       >
         <span className="eyebrow">
           AGENT WORKSPACE
@@ -107,7 +114,7 @@ export default function AgentDashboard({ session, logout }) {
       </motion.section>
 
       {error && (
-        <div className="error">
+        <div className="error" role="alert" style={{ maxWidth: "1120px", margin: "0 auto 16px" }}>
           {error}
         </div>
       )}
@@ -117,61 +124,75 @@ export default function AgentDashboard({ session, logout }) {
           {tickets.length === 0 ? (
             <motion.div
               className="glass empty-state"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               No tickets yet.
             </motion.div>
           ) : (
-            tickets.map((ticket) => (
-              <TicketCard
+            tickets.map((ticket, index) => (
+              <motion.div
                 key={ticket._id}
-                ticket={ticket}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.4,
+                  delay: Math.min(index * 0.05, 0.3),
+                  ease: "easeOut"
+                }}
               >
-                <StatusWorkflow
-                  status={ticket.status}
-                />
+                <TicketCard
+                  ticket={ticket}
+                >
+                  <StatusWorkflow
+                    status={ticket.status}
+                  />
 
-                <div className="triage-actions">
-                  {ticket.status === "Open" && (
-                    <motion.button
-                      className="action-button"
-                      whileHover={{ y: -1 }}
-                      whileTap={{ scale: 0.97 }}
-                      onClick={() =>
-                        updateStatus(
-                          ticket._id,
-                          "In Progress"
-                        )
-                      }
-                    >
-                      Move to In Progress
-                    </motion.button>
-                  )}
+                  <div className="triage-actions">
+                    {ticket.status === "Open" && (
+                      <motion.button
+                        className="action-button"
+                        whileHover={shouldReduceMotion ? {} : { y: -1 }}
+                        whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
+                        transition={{ duration: 0.15, ease: "easeOut" }}
+                        onClick={() =>
+                          updateStatus(
+                            ticket._id,
+                            "In Progress"
+                          )
+                        }
+                      >
+                        Move to In Progress
+                      </motion.button>
+                    )}
 
-                  {ticket.status === "In Progress" && (
-                    <motion.button
-                      className="action-button success"
-                      whileHover={{ y: -1 }}
-                      whileTap={{ scale: 0.97 }}
-                      onClick={() =>
-                        updateStatus(
-                          ticket._id,
-                          "Resolved"
-                        )
-                      }
-                    >
-                      Resolve Ticket
-                    </motion.button>
-                  )}
+                    {ticket.status === "In Progress" && (
+                      <motion.button
+                        className="action-button success"
+                        whileHover={shouldReduceMotion ? {} : { y: -1 }}
+                        whileTap={shouldReduceMotion ? {} : { scale: 0.97 }}
+                        transition={{ duration: 0.15, ease: "easeOut" }}
+                        onClick={() =>
+                          updateStatus(
+                            ticket._id,
+                            "Resolved"
+                          )
+                        }
+                      >
+                        Resolve Ticket
+                      </motion.button>
+                    )}
 
-                  {ticket.status === "Resolved" && (
-                    <span className="resolved-label">
-                      Resolved
-                    </span>
-                  )}
-                </div>
-              </TicketCard>
+                    {ticket.status === "Resolved" && (
+                      <span className="resolved-label">
+                        Resolved
+                      </span>
+                    )}
+                  </div>
+                </TicketCard>
+              </motion.div>
             ))
           )}
         </AnimatePresence>

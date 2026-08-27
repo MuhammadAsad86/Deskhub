@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion
+} from "framer-motion";
 import TicketCard from "../components/TicketCard";
 
 const API = "http://localhost:5000/api";
@@ -15,6 +19,8 @@ export default function CustomerDashboard({ session, logout }) {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const shouldReduceMotion = useReducedMotion();
 
   async function loadTickets() {
     try {
@@ -83,6 +89,7 @@ export default function CustomerDashboard({ session, logout }) {
   return (
     <main className="page">
       <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
 
       <header className="glass topbar">
         <div>
@@ -95,8 +102,24 @@ export default function CustomerDashboard({ session, logout }) {
 
         <motion.button
           className="ghost-button"
-          whileHover={{ y: -1 }}
-          whileTap={{ scale: 0.97 }}
+          whileHover={
+            shouldReduceMotion
+              ? {}
+              : {
+                  y: -1
+                }
+          }
+          whileTap={
+            shouldReduceMotion
+              ? {}
+              : {
+                  scale: 0.97
+                }
+          }
+          transition={{
+            duration: 0.15,
+            ease: "easeOut"
+          }}
           onClick={logout}
         >
           Sign Out
@@ -105,16 +128,21 @@ export default function CustomerDashboard({ session, logout }) {
 
       <motion.section
         className="dashboard-heading"
-        initial={{
-          opacity: 0,
-          y: 16
-        }}
+        initial={
+          shouldReduceMotion
+            ? { opacity: 1 }
+            : {
+                opacity: 0,
+                y: 16
+              }
+        }
         animate={{
           opacity: 1,
           y: 0
         }}
         transition={{
-          duration: 0.4
+          duration: 0.5,
+          ease: "easeOut"
         }}
       >
         <span className="eyebrow">
@@ -131,19 +159,24 @@ export default function CustomerDashboard({ session, logout }) {
 
       <section className="customer-grid">
         <motion.form
-          className="glass panel"
+          className="glass panel ticket-form"
           onSubmit={createTicket}
-          initial={{
-            opacity: 0,
-            y: 16
-          }}
+          initial={
+            shouldReduceMotion
+              ? { opacity: 1 }
+              : {
+                  opacity: 0,
+                  y: 16
+                }
+          }
           animate={{
             opacity: 1,
             y: 0
           }}
           transition={{
-            duration: 0.4,
-            delay: 0.05
+            duration: 0.5,
+            delay: 0.05,
+            ease: "easeOut"
           }}
         >
           <div className="section-title">
@@ -160,9 +193,13 @@ export default function CustomerDashboard({ session, logout }) {
             </div>
           </div>
 
-          <label>Title</label>
+          <label htmlFor="ticket-title">
+            Title
+          </label>
 
           <input
+            id="ticket-title"
+            type="text"
             value={form.title}
             onChange={(e) =>
               setForm({
@@ -174,9 +211,12 @@ export default function CustomerDashboard({ session, logout }) {
             required
           />
 
-          <label>Description</label>
+          <label htmlFor="ticket-description">
+            Description
+          </label>
 
           <textarea
+            id="ticket-description"
             value={form.description}
             onChange={(e) =>
               setForm({
@@ -188,39 +228,88 @@ export default function CustomerDashboard({ session, logout }) {
             required
           />
 
-          <label>Priority</label>
+          <label htmlFor="ticket-priority">
+            Priority
+          </label>
 
-          <select
-            value={form.priority}
-            onChange={(e) =>
-              setForm({
-                ...form,
-                priority: e.target.value
-              })
-            }
+          <div className="select-shell">
+            <select
+              id="ticket-priority"
+              className="priority-select"
+              value={form.priority}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  priority: e.target.value
+                })
+              }
+            >
+              <option value="Low">
+                Low
+              </option>
+
+              <option value="Medium">
+                Medium
+              </option>
+
+              <option value="High">
+                High
+              </option>
+            </select>
+
+            <span
+              className="select-chevron"
+              aria-hidden="true"
+            >
+              ▾
+            </span>
+          </div>
+
+          <div
+            className="auth-error-slot ticket-error-slot"
+            aria-live="polite"
           >
-            <option>Low</option>
-            <option>Medium</option>
-            <option>High</option>
-          </select>
+            {error && (
+              <div
+                className="error"
+                role="alert"
+              >
+                {error}
+              </div>
+            )}
+          </div>
 
-          {error && (
-            <div className="error">
-              {error}
-            </div>
-          )}
-
-          <motion.button
-            className="primary-button"
-            type="submit"
-            whileHover={{ scale: 1.01 }}
-            whileTap={{ scale: 0.98 }}
-            disabled={loading}
-          >
-            {loading
-              ? "Creating..."
-              : "Create Ticket"}
-          </motion.button>
+          <div className="ticket-form-actions">
+            <motion.button
+              className="primary-button ticket-submit"
+              type="submit"
+              whileHover={
+                shouldReduceMotion
+                  ? {}
+                  : {
+                      scale: 1.02,
+                      y: -2
+                    }
+              }
+              whileTap={
+                shouldReduceMotion
+                  ? {}
+                  : {
+                      scale: 0.97,
+                      y: 0
+                    }
+              }
+              transition={{
+                duration: 0.18,
+                ease: "easeOut"
+              }}
+              disabled={loading}
+            >
+              {loading
+                ? "Creating..."
+                : "Create Ticket"}
+            </motion.button>
+          </div>
         </motion.form>
 
         <section className="ticket-section">
@@ -239,18 +328,69 @@ export default function CustomerDashboard({ session, logout }) {
               {tickets.length === 0 ? (
                 <motion.div
                   className="glass empty-state"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
+                  initial={
+                    shouldReduceMotion
+                      ? { opacity: 1 }
+                      : {
+                          opacity: 0,
+                          y: 10
+                        }
+                  }
+                  animate={{
+                    opacity: 1,
+                    y: 0
+                  }}
+                  exit={
+                    shouldReduceMotion
+                      ? {
+                          opacity: 0
+                        }
+                      : {
+                          opacity: 0,
+                          y: -10
+                        }
+                  }
+                  transition={{
+                    duration: 0.3,
+                    ease: "easeOut"
+                  }}
                 >
                   No tickets yet.
                 </motion.div>
               ) : (
-                tickets.map((ticket) => (
-                  <TicketCard
-                    key={ticket._id}
-                    ticket={ticket}
-                  />
-                ))
+                tickets.map(
+                  (ticket, index) => (
+                    <motion.div
+                      key={ticket._id}
+                      initial={
+                        shouldReduceMotion
+                          ? {
+                              opacity: 1
+                            }
+                          : {
+                              opacity: 0,
+                              y: 12
+                            }
+                      }
+                      animate={{
+                        opacity: 1,
+                        y: 0
+                      }}
+                      transition={{
+                        duration: 0.4,
+                        delay: Math.min(
+                          index * 0.05,
+                          0.3
+                        ),
+                        ease: "easeOut"
+                      }}
+                    >
+                      <TicketCard
+                        ticket={ticket}
+                      />
+                    </motion.div>
+                  )
+                )
               )}
             </AnimatePresence>
           </div>
