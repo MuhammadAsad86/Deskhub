@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import TicketCard from "../components/TicketCard";
 import StatusWorkflow from "../components/StatusWorkflow";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL;
 
 export default function AgentDashboard({ session, logout }) {
   const [tickets, setTickets] = useState([]);

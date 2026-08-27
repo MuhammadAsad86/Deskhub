@@ -6,7 +6,7 @@ import {
 } from "framer-motion";
 import TicketCard from "../components/TicketCard";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL;
 
 export default function CustomerDashboard({ session, logout }) {
   const [tickets, setTickets] = useState([]);
