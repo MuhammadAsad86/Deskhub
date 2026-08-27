@@ -1523,198 +1523,163 @@ label {
 ================================================== */
 
 @media (max-width: 760px) {
-
   .auth-page {
-    min-height: 100vh;
+    min-height: 100svh;
     height: auto;
-
     padding: 16px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     overflow-x: hidden;
     overflow-y: auto;
   }
 
-  /* Single outer card */
   .auth-shell {
     width: min(520px, calc(100vw - 32px));
-
     height: auto !important;
     min-height: 0 !important;
-
     display: block !important;
-
     position: relative !important;
-
     overflow: hidden !important;
-
+    margin: 0 auto !important;
     border-radius: 22px !important;
-
     background: rgba(15, 23, 42, 0.68) !important;
-
     border: 1px solid rgba(255, 255, 255, 0.12) !important;
-
     box-shadow:
       0 32px 90px rgba(0, 0, 0, 0.55),
       0 0 50px rgba(79, 70, 229, 0.12),
       inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
-
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
   }
 
-  /* Hide blue panel completely */
+  /* Mobile: blue panel is completely removed from layout */
   .auth-shell .auth-panel,
+  .auth-shell .auth-panel::before,
+  .auth-shell .auth-panel::after,
   .auth-shell.signup-mode .auth-panel,
   .auth-shell.signin-mode .auth-panel {
     display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute !important;
+    pointer-events: none !important;
   }
 
-  /* Form container */
+  /* Mobile: form takes the complete card width */
   .auth-shell .auth-forms,
   .auth-shell.signup-mode .auth-forms,
   .auth-shell.signin-mode .auth-forms {
     position: relative !important;
-
     inset: auto !important;
-
-    width: 100% !important;
-
-    height: auto !important;
-    min-height: 0 !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    display: block !important;
-
-    transform: none !important;
-
-    background: transparent !important;
-
-    border: 0 !important;
-
-    box-shadow: none !important;
-
-    z-index: 3 !important;
-  }
-
-  /* Actual form */
-  .auth-shell .auth-form,
-  .auth-shell.signup-mode .auth-form,
-  .auth-shell.signin-mode .auth-form {
-    position: relative !important;
-
-    inset: auto !important;
-
-    width: 100% !important;
-
-    height: auto !important;
-
-    min-height: 0 !important;
-
-    margin: 0 !important;
-
-    padding: 28px 24px 24px !important;
-
-    display: flex !important;
-
-    justify-content: flex-start !important;
-
-    flex-direction: column !important;
-
-    gap: 6px !important;
-
-    overflow: visible !important;
-
-    background: transparent !important;
-
-    border: 0 !important;
-
-    border-radius: 0 !important;
-
-    box-shadow: none !important;
-
-    transform: none !important;
-  }
-
-  /* Form logo */
-  .auth-shell .auth-form .brand-mark {
-    align-self: center !important;
-
-    width: 58px !important;
-    height: 58px !important;
-
-    min-width: 58px !important;
-    min-height: 58px !important;
-
-    flex-shrink: 0 !important;
-
-    margin: 0 auto 8px !important;
-  }
-
-  /* Heading */
-  .auth-shell .auth-form h1 {
-    margin: 2px 0 1px !important;
-
-    font-size: 30px !important;
-
-    line-height: 1.15 !important;
-  }
-
-  .auth-shell .auth-form .muted {
-    margin: 0 0 7px !important;
-  }
-
-  /* Inputs */
-  .auth-shell .auth-form input,
-  .auth-shell .auth-form textarea,
-  .auth-shell .auth-form select {
-    flex-shrink: 0 !important;
-  }
-
-  /* Role cards */
-  .auth-shell .auth-form .role-grid {
-    flex-shrink: 0 !important;
-
-    grid-template-columns: 1fr 1fr !important;
-  }
-
-  /* Error */
-  .auth-shell .auth-form .auth-error-slot {
-    flex-shrink: 0 !important;
-  }
-
-  /* Main button */
-  .auth-shell .auth-form .primary-button {
-    flex-shrink: 0 !important;
-
-    margin-top: 6px !important;
-  }
-
-  /* Bottom link */
-  .auth-shell .auth-form .auth-switch {
-    flex-shrink: 0 !important;
-
-    margin-top: 5px !important;
-
-    min-height: 20px !important;
-  }
-
-  /* Completely remove desktop slide positioning */
-  .auth-shell.signup-mode .auth-forms,
-  .auth-shell.signin-mode .auth-forms {
-    margin-left: 0 !important;
-
     left: auto !important;
     right: auto !important;
     top: auto !important;
     bottom: auto !important;
-
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    grid-column: auto !important;
     transform: none !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    z-index: 1 !important;
+  }
+
+  .auth-shell .auth-form,
+  .auth-shell.signup-mode .auth-form,
+  .auth-shell.signin-mode .auth-form {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 28px 24px 24px !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .auth-shell .auth-form .brand-mark {
+    align-self: center !important;
+    width: 58px !important;
+    height: 58px !important;
+    min-width: 58px !important;
+    min-height: 58px !important;
+    flex-shrink: 0 !important;
+    margin: 0 auto 8px !important;
+  }
+
+  .auth-shell .auth-form h1 {
+    margin: 2px 0 1px !important;
+    font-size: 30px !important;
+    line-height: 1.15 !important;
+    text-align: center !important;
+  }
+
+  .auth-shell .auth-form .muted {
+    margin: 0 0 7px !important;
+    text-align: center !important;
+  }
+
+  .auth-shell .auth-form input,
+  .auth-shell .auth-form textarea,
+  .auth-shell .auth-form select {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-shrink: 0 !important;
+  }
+
+  .auth-shell .auth-form .role-grid {
+    width: 100% !important;
+    flex-shrink: 0 !important;
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Keep error message in normal document flow */
+  .auth-shell .auth-form .auth-error-slot {
+    width: 100% !important;
+    min-height: 0 !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+  }
+
+  .auth-shell .auth-form .error {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 40px !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  .auth-shell .auth-form .primary-button {
+    width: 100% !important;
+    flex-shrink: 0 !important;
+    margin-top: 6px !important;
+  }
+
+  .auth-shell .auth-form .auth-switch {
+    width: 100% !important;
+    flex-shrink: 0 !important;
+    margin: 5px 0 0 !important;
+    min-height: 20px !important;
   }
 }
 
@@ -1784,34 +1749,39 @@ label {
 ================================================== */
 
 @media (max-width: 760px) {
-
-  /* Never allow blue panel to appear */
+  /* Final mobile guarantee: blue panel never participates in layout */
   .auth-panel,
   .auth-panel::before,
   .auth-panel::after {
     display: none !important;
+    visibility: hidden !important;
+    position: absolute !important;
+    width: 0 !important;
+    height: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    pointer-events: none !important;
   }
 
-  /* Never allow old signup/signin transforms */
   .auth-shell.signup-mode .auth-panel,
   .auth-shell.signin-mode .auth-panel {
     display: none !important;
-
+    visibility: hidden !important;
     transform: none !important;
-
-    left: auto !important;
   }
 
   .auth-shell.signup-mode .auth-forms,
   .auth-shell.signin-mode .auth-forms {
     width: 100% !important;
-
-    margin-left: 0 !important;
-
+    margin: 0 !important;
+    left: auto !important;
+    right: auto !important;
     transform: none !important;
   }
 
-  /* Keep only one outer card */
   .auth-shell,
   .auth-forms,
   .auth-form {
@@ -1823,5 +1793,99 @@ label {
       0 32px 90px rgba(0, 0, 0, 0.55),
       0 0 50px rgba(79, 70, 229, 0.12),
       inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+  }
+}
+
+/* ==================================================
+   FINAL MOBILE CENTERING FIX
+   Keep desktop unchanged
+================================================== */
+
+@media (max-width: 760px) {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    width: 100%;
+  }
+
+  .auth-page {
+    width: 100%;
+    min-height: 100svh !important;
+    height: auto !important;
+    padding: 16px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  .auth-shell {
+    width: min(520px, calc(100vw - 32px)) !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: auto !important;
+    display: block !important;
+    position: relative !important;
+    overflow: hidden !important;
+  }
+
+  .auth-shell .auth-forms,
+  .auth-shell.signup-mode .auth-forms,
+  .auth-shell.signin-mode .auth-forms {
+    width: 100% !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    position: relative !important;
+    display: block !important;
+  }
+
+  .auth-shell .auth-form,
+  .auth-shell.signup-mode .auth-form,
+  .auth-shell.signin-mode .auth-form {
+    width: 100% !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 28px 24px 24px !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    overflow: visible !important;
+  }
+
+  .auth-shell .auth-panel,
+  .auth-shell .auth-panel::before,
+  .auth-shell .auth-panel::after,
+  .auth-shell.signup-mode .auth-panel,
+  .auth-shell.signin-mode .auth-panel {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    position: absolute !important;
+    pointer-events: none !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .auth-page {
+    min-height: 100svh !important;
+    padding: 12px !important;
+  }
+
+  .auth-shell {
+    width: calc(100vw - 24px) !important;
+  }
+
+  .auth-shell .auth-form {
+    padding: 22px 18px 20px !important;
   }
 }
