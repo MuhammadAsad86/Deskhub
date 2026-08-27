@@ -122,7 +122,6 @@ button {
 
 /* =========================
    AUTH SPLIT SCREEN
-   CARD POSITION UNCHANGED
 ========================= */
 
 .auth-shell {
@@ -240,17 +239,6 @@ button {
     0 3px 6px rgba(0, 0, 0, 0.25),
     inset 0 2px 3px rgba(255, 255, 255, 0.35),
     inset 0 -2px 3px rgba(0, 0, 0, 0.2);
-
-  overflow: hidden;
-}
-
-.brand-mark img,
-.panel-logo img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: cover;
-  border-radius: 50%;
 }
 
 /* =========================
@@ -381,8 +369,6 @@ button {
 
   font-size: 25px;
   font-weight: 700;
-
-  overflow: hidden;
 
   box-shadow:
     0 12px 25px rgba(0, 0, 0, 0.18),
@@ -718,7 +704,7 @@ label {
 }
 
 /* =========================
-   BUTTONS
+   PRIMARY BUTTON
 ========================= */
 
 .primary-button {
@@ -791,6 +777,10 @@ label {
 
   filter: grayscale(0.2);
 }
+
+/* =========================
+   LINKS
+========================= */
 
 .link,
 .ghost-button {
@@ -973,6 +963,10 @@ label {
   text-shadow:
     0 0 10px rgba(129, 140, 248, 0.3);
 }
+
+/* =========================
+   GHOST BUTTON
+========================= */
 
 .ghost-button {
   color: #cbd5e1;
@@ -1506,144 +1500,6 @@ label {
 }
 
 /* =========================
-   REGISTER ONLY
-   SAME 560px CARD
-   COMPACT INTERNAL LAYOUT
-========================= */
-
-.auth-shell.signup-mode .auth-form {
-  padding: 22px 42px;
-
-  gap: 4px;
-}
-
-/* Smaller logo only on Register */
-.auth-shell.signup-mode .brand-mark {
-  width: 38px;
-  height: 38px;
-
-  border-radius: 50%;
-
-  margin-bottom: 2px;
-}
-
-/* Register heading */
-.auth-shell.signup-mode .auth-form h1 {
-  font-size: 30px;
-
-  line-height: 1.1;
-
-  margin: 4px 0 0;
-}
-
-/* Register description */
-.auth-shell.signup-mode .auth-form .muted {
-  font-size: 13px;
-
-  margin: 0 0 4px;
-
-  line-height: 1.35;
-}
-
-/* Register labels */
-.auth-shell.signup-mode .auth-form label {
-  font-size: 12px;
-
-  margin-top: 1px;
-}
-
-/* Compact register inputs */
-.auth-shell.signup-mode .auth-form input {
-  padding: 10px 13px;
-
-  min-height: 40px;
-
-  height: 40px;
-}
-
-/* Compact password field */
-.auth-shell.signup-mode .password-field {
-  height: 40px;
-}
-
-.auth-shell.signup-mode .password-field input {
-  height: 40px;
-}
-
-/* Role grid */
-.auth-shell.signup-mode .role-grid {
-  gap: 8px;
-
-  margin-top: 1px;
-}
-
-/* Smaller role cards so both fit */
-.auth-shell.signup-mode .role-card {
-  min-height: 68px;
-
-  height: 68px;
-
-  padding: 10px;
-
-  border-radius: 12px;
-}
-
-.auth-shell.signup-mode .role-card strong {
-  font-size: 14px;
-}
-
-.auth-shell.signup-mode .role-card span {
-  font-size: 10px;
-
-  margin-top: 4px;
-
-  line-height: 1.3;
-}
-
-/* Error area */
-.auth-shell.signup-mode .auth-error-slot {
-  min-height: 40px;
-
-  height: 40px;
-
-  flex: 0 0 40px;
-}
-
-.auth-shell.signup-mode .error {
-  height: 40px;
-
-  min-height: 40px;
-
-  flex: 0 0 40px;
-
-  padding: 7px 11px;
-
-  font-size: 12px;
-}
-
-/* Compact Create Account button */
-.auth-shell.signup-mode .primary-button {
-  min-height: 42px;
-
-  height: 42px;
-
-  padding: 9px 14px;
-
-  margin-top: 2px;
-}
-
-/* Bottom switch */
-.auth-shell.signup-mode .auth-switch {
-  min-height: 18px;
-
-  height: 18px;
-
-  margin-top: 3px !important;
-
-  font-size: 12px;
-}
-
-/* =========================
    TABLET
 ========================= */
 
@@ -1661,263 +1517,311 @@ label {
   }
 }
 
-/* =========================
+/* ==================================================
    MOBILE AUTH
-========================= */
+   ONLY FORM IS VISIBLE
+================================================== */
 
 @media (max-width: 760px) {
+
   .auth-page {
+    min-height: 100vh;
+    height: auto;
+
     padding: 16px;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow-x: hidden;
     overflow-y: auto;
-
-    place-items: center;
   }
 
+  /* Single outer card */
   .auth-shell {
-    width: min(520px, 100%);
+    width: min(520px, calc(100vw - 32px));
 
-    height: 720px;
+    height: auto !important;
+    min-height: 0 !important;
 
-    min-height: 720px;
+    display: block !important;
 
-    display: block;
+    position: relative !important;
 
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden !important;
+
+    border-radius: 22px !important;
+
+    background: rgba(15, 23, 42, 0.68) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+
+    box-shadow:
+      0 32px 90px rgba(0, 0, 0, 0.55),
+      0 0 50px rgba(79, 70, 229, 0.12),
+      inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
+
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
   }
 
-  .auth-forms {
-    width: 100%;
-
-    height: 62%;
-
-    min-height: 0;
-
-    margin-left: 0;
-
-    position: absolute;
-
-    left: 0;
-
-    top: 38%;
+  /* Hide blue panel completely */
+  .auth-shell .auth-panel,
+  .auth-shell.signup-mode .auth-panel,
+  .auth-shell.signin-mode .auth-panel {
+    display: none !important;
   }
 
-  .auth-form {
-    padding: 28px;
+  /* Form container */
+  .auth-shell .auth-forms,
+  .auth-shell.signup-mode .auth-forms,
+  .auth-shell.signin-mode .auth-forms {
+    position: relative !important;
+
+    inset: auto !important;
+
+    width: 100% !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: block !important;
+
+    transform: none !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+    box-shadow: none !important;
+
+    z-index: 3 !important;
   }
 
-  .auth-form .brand-mark {
-    align-self: center;
+  /* Actual form */
+  .auth-shell .auth-form,
+  .auth-shell.signup-mode .auth-form,
+  .auth-shell.signin-mode .auth-form {
+    position: relative !important;
+
+    inset: auto !important;
+
+    width: 100% !important;
+
+    height: auto !important;
+
+    min-height: 0 !important;
+
+    margin: 0 !important;
+
+    padding: 28px 24px 24px !important;
+
+    display: flex !important;
+
+    justify-content: flex-start !important;
+
+    flex-direction: column !important;
+
+    gap: 6px !important;
+
+    overflow: visible !important;
+
+    background: transparent !important;
+
+    border: 0 !important;
+
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    transform: none !important;
   }
 
-  .auth-panel {
-    width: 100%;
+  /* Form logo */
+  .auth-shell .auth-form .brand-mark {
+    align-self: center !important;
 
-    height: 38%;
+    width: 58px !important;
+    height: 58px !important;
 
-    min-height: 0;
+    min-width: 58px !important;
+    min-height: 58px !important;
 
-    padding: 24px;
+    flex-shrink: 0 !important;
+
+    margin: 0 auto 8px !important;
   }
 
-  .auth-panel h2 {
-    font-size: 25px;
+  /* Heading */
+  .auth-shell .auth-form h1 {
+    margin: 2px 0 1px !important;
+
+    font-size: 30px !important;
+
+    line-height: 1.15 !important;
   }
 
-  .auth-panel p {
-    font-size: 13px;
-
-    margin-bottom: 15px;
+  .auth-shell .auth-form .muted {
+    margin: 0 0 7px !important;
   }
 
-  .panel-logo {
-    width: 46px;
-    height: 46px;
-
-    margin-bottom: 10px;
+  /* Inputs */
+  .auth-shell .auth-form input,
+  .auth-shell .auth-form textarea,
+  .auth-shell .auth-form select {
+    flex-shrink: 0 !important;
   }
 
-  .auth-shell.signup-mode .auth-forms {
-    transform: translateY(-61%);
+  /* Role cards */
+  .auth-shell .auth-form .role-grid {
+    flex-shrink: 0 !important;
+
+    grid-template-columns: 1fr 1fr !important;
   }
 
-  .auth-shell.signup-mode .auth-panel {
-    transform: translateY(164%);
+  /* Error */
+  .auth-shell .auth-form .auth-error-slot {
+    flex-shrink: 0 !important;
   }
 
-  /* Register compact sizing on mobile */
-  .auth-shell.signup-mode .auth-form {
-    padding: 24px 28px;
+  /* Main button */
+  .auth-shell .auth-form .primary-button {
+    flex-shrink: 0 !important;
 
-    gap: 5px;
+    margin-top: 6px !important;
   }
 
-  .auth-shell.signup-mode .auth-form h1 {
-    font-size: 28px;
+  /* Bottom link */
+  .auth-shell .auth-form .auth-switch {
+    flex-shrink: 0 !important;
+
+    margin-top: 5px !important;
+
+    min-height: 20px !important;
   }
 
-  .auth-shell.signup-mode .role-card {
-    min-height: 68px;
+  /* Completely remove desktop slide positioning */
+  .auth-shell.signup-mode .auth-forms,
+  .auth-shell.signin-mode .auth-forms {
+    margin-left: 0 !important;
 
-    height: 68px;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+
+    transform: none !important;
   }
 }
 
-/* =========================
+/* ==================================================
    SMALL MOBILE
-========================= */
+================================================== */
 
 @media (max-width: 520px) {
+
+  .auth-page {
+    padding: 10px !important;
+
+    align-items: flex-start !important;
+  }
+
   .auth-shell {
-    border-radius: 22px;
+    width: calc(100vw - 20px) !important;
+
+    height: auto !important;
+
+    min-height: 0 !important;
+
+    border-radius: 20px !important;
+  }
+
+  .auth-shell .auth-form {
+    padding: 22px 18px 20px !important;
+  }
+
+  .auth-shell .auth-form .brand-mark {
+    width: 52px !important;
+    height: 52px !important;
+
+    min-width: 52px !important;
+    min-height: 52px !important;
+
+    margin-bottom: 7px !important;
+  }
+
+  .auth-shell .auth-form h1 {
+    font-size: 28px !important;
   }
 
   .role-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
   }
 
-  .auth-form {
-    padding: 24px 20px;
-  }
-
-  .auth-form h1 {
-    font-size: 30px;
-  }
-
-  .ticket-top {
-    flex-direction: column;
-  }
-
-  .workflow {
-    grid-template-columns: 1fr;
+  .role-card {
+    min-height: 72px !important;
+    padding: 10px !important;
   }
 
   .auth-switch {
-    flex-wrap: nowrap;
+    flex-wrap: nowrap !important;
 
-    white-space: nowrap;
+    white-space: nowrap !important;
 
-    font-size: 12px;
+    font-size: 12px !important;
 
     margin-top: 5px !important;
   }
-
-  /* Keep Register usable on very small screens */
-  .auth-shell.signup-mode .auth-form {
-    padding: 20px;
-  }
-
-  .auth-shell.signup-mode .role-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .auth-shell.signup-mode .role-card {
-    padding: 8px;
-
-    min-height: 64px;
-
-    height: 64px;
-  }
-
-  .auth-shell.signup-mode .role-card strong {
-    font-size: 13px;
-  }
-
-  .auth-shell.signup-mode .role-card span {
-    font-size: 9px;
-  }
 }
 
-/* =========================
-   FINAL AUTH POSITION
-   CARD POSITION UNCHANGED
-========================= */
-
-.auth-shell.signup-mode .auth-panel {
-  left: 0;
-
-  transform: translateX(0);
-}
-
-.auth-shell.signup-mode .auth-forms {
-  margin-left: 50%;
-}
-
-.auth-shell.signin-mode .auth-panel {
-  left: 50%;
-
-  transform: translateX(0);
-}
-
-.auth-shell.signin-mode .auth-forms {
-  margin-left: 0;
-}
-
-/* =========================
-   FINAL AUTH SPACING
-========================= */
-
-.auth-form {
-  gap: 6px;
-}
-
-.primary-button {
-  margin-top: 3px;
-}
-
-.auth-switch {
-  margin: 5px 0 0 !important;
-
-  gap: 5px !important;
-}
-
-/* =========================
-   MOBILE FINAL
-========================= */
+/* ==================================================
+   FINAL MOBILE SAFETY OVERRIDE
+================================================== */
 
 @media (max-width: 760px) {
-  .auth-shell {
-    width: min(520px, 100%);
 
-    height: 720px;
-
-    min-height: 720px;
+  /* Never allow blue panel to appear */
+  .auth-panel,
+  .auth-panel::before,
+  .auth-panel::after {
+    display: none !important;
   }
 
-  .auth-forms {
-    width: 100%;
+  /* Never allow old signup/signin transforms */
+  .auth-shell.signup-mode .auth-panel,
+  .auth-shell.signin-mode .auth-panel {
+    display: none !important;
 
-    height: 62%;
+    transform: none !important;
 
-    margin-left: 0;
-
-    left: 0;
-
-    top: 38%;
-  }
-
-  .auth-panel {
-    width: 100%;
-
-    height: 38%;
-
-    left: 0;
+    left: auto !important;
   }
 
   .auth-shell.signup-mode .auth-forms,
   .auth-shell.signin-mode .auth-forms {
-    margin-left: 0;
+    width: 100% !important;
+
+    margin-left: 0 !important;
+
+    transform: none !important;
   }
 
-  .auth-shell.signup-mode .auth-panel,
-  .auth-shell.signin-mode .auth-panel {
-    left: 0;
-
-    transform: translateY(0);
+  /* Keep only one outer card */
+  .auth-shell,
+  .auth-forms,
+  .auth-form {
+    box-shadow: none !important;
   }
 
-  .auth-switch {
-    margin-top: 5px !important;
+  .auth-shell {
+    box-shadow:
+      0 32px 90px rgba(0, 0, 0, 0.55),
+      0 0 50px rgba(79, 70, 229, 0.12),
+      inset 0 1px 1px rgba(255, 255, 255, 0.15) !important;
   }
 }
